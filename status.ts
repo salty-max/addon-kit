@@ -1,4 +1,4 @@
-// harness eb9080070: a copy; edit it in the harness repository instead
+// harness 7a79026ff: a copy; edit it in the harness repository instead
 /**
  * Every repository beside the kit (the project root) at a glance: where it
  * stands against GitHub, what's left uncommitted, each workflow's last run on

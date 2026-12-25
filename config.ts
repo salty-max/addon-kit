@@ -1,4 +1,4 @@
-// harness eb9080070: a copy; edit it in the harness repository instead
+// harness 7a79026ff: a copy; edit it in the harness repository instead
 /**
  * The project's config, `harness.toml`, and the root it sits in: every tool
  * takes its paths and names from here, never from a folder it assumes.
@@ -38,6 +38,8 @@ export type Config = {
   name: string;
   /** What the messages call the project: "project", the family's "family". */
   term: string;
+  /** How much of the harness the project runs (`[project] profile`): "full", the board, its lock and the review gate (unset: every project set up before the profiles); "light", one Claude session writing at a time, so no board, no lock and no review gate, only the check stamp, the trailers and the no-kill gates. */
+  profile: Profile;
   stateDir: string;
   boardDir: string;
   cacheDir: string;
@@ -54,8 +56,10 @@ export type Config = {
   /** worktrees: the project opens each child session in a worktree of its own (a project that shares one checkout leaves it false). */
   session: { rules: string; models: { code: string; prose: string }; worktrees: boolean; decisions: Decisions };
 };
-/** Where a child's questions and go-aheads are asked of the user: in the child's own session (the default), or in its opener, the child sending them there (a project whose user takes every decision in the dispatch: hundo, Jellycat, the WoW family since 21 November 2026). */
+/** Where a child's questions and go-aheads are asked of the user: in its opener (the default), which leads and is the one session the user talks to, the child sending them there; or in the child's own session, for a project that says `decisions = "child"`. */
 export type Decisions = "child" | "opener";
+/** How much of the harness a project runs (docs/design.md, "Profiles"). */
+export type Profile = "full" | "light";
 
 const isDir = (p: string) => existsSync(p) && statSync(p).isDirectory();
 const git = (cwd: string, ...args: string[]) => {
@@ -167,6 +171,9 @@ function discover(root: string, name: string, ignore: string[]): string[] {
 export function parseConfig(root: string, raw: Table): Config {
   const project = table(raw.project);
   const name = str(project.name) ?? basename(root);
+  const profile = word(project.profile, ["full", "light"], "full", "[project] profile");
+  // (light turns the lock and the review gate off by default: an explicit switch still wins, and doctor names the clash)
+  const light = profile === "light";
   const state = table(raw.state);
   const stateDir = str(state.dir) ?? ".harness";
   const defaults = table(raw.defaults);
@@ -195,6 +202,7 @@ export function parseConfig(root: string, raw: Table): Config {
     root,
     name,
     term: str(project.term) ?? "project",
+    profile,
     stateDir,
     boardDir: join(root, str(state.board) ?? join(stateDir, "board")),
     cacheDir: join(root, str(state.cache) ?? join(stateDir, "cache")),
@@ -204,9 +212,9 @@ export function parseConfig(root: string, raw: Table): Config {
     groups,
     hooks: {
       trailers: flag(hooks.trailers, true, "[hooks] trailers"),
-      lock: flag(hooks.lock, true, "[hooks] lock"),
+      lock: flag(hooks.lock, !light, "[hooks] lock"),
       stamp: flag(hooks.stamp, true, "[hooks] stamp"),
-      review: flag(hooks.review, true, "[hooks] review"),
+      review: flag(hooks.review, !light, "[hooks] review"),
     },
     review: {
       waive: waive.map((w) => new RegExp(w, "i")),
@@ -218,7 +226,7 @@ export function parseConfig(root: string, raw: Table): Config {
       rules: str(session.rules) ?? str(defaults.rules) ?? "CLAUDE.md",
       models: { code: str(models.code) ?? "opusplan", prose: str(models.prose) ?? "opus" },
       worktrees: flag(session.worktrees, false, "[session] worktrees"),
-      decisions: word(session.decisions, ["child", "opener"], "child", "[session] decisions"),
+      decisions: word(session.decisions, ["child", "opener"], "opener", "[session] decisions"),
     },
   };
 }
