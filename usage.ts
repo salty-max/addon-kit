@@ -1,4 +1,4 @@
-// harness e6c33a483: a copy; edit it in the harness repository instead
+// harness f39903849: a copy; edit it in the harness repository instead
 /**
  * What a card costs: the tokens a task's session and its helpers spent, per
  * finished card and per commit (a session that carried several cards, one

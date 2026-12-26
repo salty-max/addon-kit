@@ -1,4 +1,4 @@
-// harness e6c33a483: a copy; edit it in the harness repository instead
+// harness f39903849: a copy; edit it in the harness repository instead
 /**
  * A review's verdict, kept beside the check stamps: once the reviewer
  * helper has reported, the main session records what it said, and the

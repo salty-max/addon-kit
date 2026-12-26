@@ -1,4 +1,4 @@
-// harness e6c33a483: a copy; edit it in the harness repository instead
+// harness f39903849: a copy; edit it in the harness repository instead
 /**
  * The task board: one Markdown card per task in <the board folder>/,
  * written and listed here so no session hand-edits its front matter (repo,
