@@ -9,13 +9,10 @@ Every push of code, release and deploy waits for the user's go, asked each
 time (documentation and store-page text may be pushed without asking). The
 go is asked in the opener, the session the user is in, with the question
 tool, and the opener runs the command (`decisions = "opener"`, 21 November
-2026): a child asks the user nothing, it hands over what to run and stops, so
-the permission prompt fires where the user already is. The ask rules (the
-root's `.claude/settings.json`, the same list in `~/.claude/settings.json`
-for every other session) prompt before `git push`, `release.sh`, `gh
-release`, `gh workflow run`, a merge and a deploy. They are a guard, not the
-go: the question comes first, every time (a push in the opener asks twice,
-the question and then the prompt). The pre-push hook checks the stamp, not
+2026): a child asks the user nothing, it hands over what to run and stops. No
+ask rule stands behind a plain push, a merge or a release, so the question is
+the guard: it comes first, every time. (`--prod` by hand and any other push, a
+loop included, still prompt.) The pre-push hook checks the stamp, not
 the user's go. A release commits and tags in the addon, so an opener with
 no card of its own takes one first (`board.ts add <repo> … --repos <repo>`,
 or `set --repos` once the child's card no longer runs there), or the

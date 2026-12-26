@@ -146,11 +146,9 @@ CLAUDE.md names the tool in two lines.
   (A) of their subjects. The reviewer agent's definition
   (`.claude/agents/reviewer.md`) reads the packet first and keeps to
   judgement: rules a script checks are the script's.
-- **Permissions**: the root `.claude/settings.json` asks before `git push`,
-  `scripts/release.sh`, `gh release`, `gh workflow run`, `vercel deploy`,
-  and `store.ts --apply`. Check how "ask" rules behave under the user's
-  permission modes and write down what holds. (The list has grown since:
-  what it holds today is under "What the ask rules hold" below.)
+- **Permissions**: the root `.claude/settings.json` asks before what cannot
+  be undone. What it holds, and how "ask" rules behave under the user's
+  permission modes, is under "What the ask rules hold" below.
 - **`addon-kit/board.ts add|set|list`**: the task board's cards, in the
   format under D. `status.ts` shows the cards and each repository's check
   stamp.
@@ -203,15 +201,13 @@ diff while A is unpushed).
 - Rules go deny, then ask, then allow; the first match wins, whatever the
   scope. An ask prompts even when an allow rule matches, and "Yes, don't
   ask again" never silences it (the allow it saves loses to the ask).
-- Every mode prompts: Manual, accept edits, plan, auto (the classifier
-  would let a push to the repository's branches through without the rule)
+- Every mode prompts: Manual, accept edits, plan, auto
   and bypass permissions (ask rules are among what no mode auto-approves).
   `dontAsk` refuses them outright. A `claude -p` run can't prompt.
-- A compound command asks when any part matches (`cd yonder && git push`,
+- A compound command asks when any part matches (`cd yonder && gh repo delete x`,
   a subshell, a loop), and a leading `VAR=x` doesn't hide one. A program
-  called another way does: `sh -c 'git push'`, `/usr/bin/git push`, a push
-  inside a script. A guard, not a wall; the pre-push hook is the wall for
-  the check.
+  called another way does: `sh -c '…'`, a full path, a script. A guard, not
+  a wall; the pre-push hook is the wall for the check.
 - **Only a session whose working directory is ~/code/wow-addons gets
   them**: project settings load from that folder's `.claude/`, with no
   parent fallback. A session opened in a repository or a worktree doesn't.
@@ -219,86 +215,27 @@ diff while A is unpushed).
   2, the user's call: done in E, 20 October 2026; tried: a session inside
   Keyring in bypass mode was refused a `git push --dry-run`). Settings
   reload mid-session.
-- Beyond the six asked for: a push through `each.ts`, a pull request's
-  merge (`gh pr merge`: main moves, Hearthtale's site deploys) and
-  `--no-verify`. Added 24 October 2026 after the kit audit (the user's
-  go): a secret or a variable set or deleted (`secret.ts` with any
-  argument, `gh secret set|delete`, `gh variable set|delete`, in their `-R`
-  and `--repo` forms; listing them doesn't ask), anything naming
-  `core.hooksPath` (`git -c core.hooksPath=/dev/null commit` would skip
-  both gates) and `hooks.ts uninstall`.
-- Widened 15 November 2026, the user's go (holes a reviewer found in
-  hundo's copy of the template, ours the same; the list went from 50 rules
-  to 133, the root's and `~/.claude/settings.json` identical):
-  - A deploy by any path or runner. Deploy is Vercel's default command, so
-    `vercel apps/web --yes`, `vercel .`, `vercel ~/x`, `vercel "$DIR"`, a
-    bare `vercel 2>&1`, `pnpm vercel` and `bun x vercel` all deploy. The
-    rules: the path shapes, `apps` (a monorepo's folder), the family's
-    Vercel folders by name (hearthtale, ravenpost, wow-locker, wow-data,
-    inbox, site), anything with `--prod` or `--target production`, a
-    versioned runner (`npx vercel@latest`), and the `vc` alias.
-  - A production or project change on Vercel: redeploy, promote, rollback,
-    a rolling release, alias and ln, domains, DNS, certificates, the
-    firewall, redirects, routes, a deployment removed. Also `env
-    add|rm|update`, a project created, removed, renamed, updated, paused
-    or its protection changed, and `link` (it writes production tokens into
-    `.env.local`, and Hearthtale's scripts then reach Neon's production).
-    Then `git connect|disconnect`, `crons run`, a blob written or deleted,
-    the cache, tokens, integrations, a purchase.
-  - A raw API write. `gh api` and `vercel api` send a POST once they carry
-    a body, so either asks on `-X` (`-XPOST` too), `--method`, `-f`, `-F`,
-    `--field`, `--raw-field` or `--input`. A read with none of those
-    doesn't ask (hundo asks on every `vercel api` call, its own choice).
-  - `gh run rerun` (a release run rerun publishes again), `gh repo
-    create|edit|delete|rename|archive`, and `gh auth token` (a token
-    handed to curl gets past every `gh` rule).
-  - `*core.hooksPath*` anywhere in a command, the template's form (was
-    `git *core.hooksPath*`): a heredoc or a grep naming it asks too.
-
-  The template (`harness/templates/settings-asks.json`) is this list
-  without the family's own entries (release.sh, store.ts, secret.ts, the
-  folder names but `apps`). `harness/asks.test.ts` runs it against the commands that
-  must ask and the reads that must not, with a matcher that approximates
-  Claude Code's (split, wrappers stripped, `*` over any text). `bun
+- The list is short, the user's call: a go is asked once, in the
+  conversation, and few prompts are left behind the yes. It holds
+  what cannot be undone (`gh repo delete`, a Vercel project, deployment,
+  variable or stored files removed, `--prod` by hand, a database script run
+  with `--prod`) and what gets past the harness (`--no-verify`,
+  `core.hooksPath`, `gh auth token`). A plain push, a merge, a release, a
+  workflow run, `store.ts --apply`, a secret or a variable set and a write
+  through `gh api` trip none of its rules. So `vercel deploy --prod` (the
+  inbox, Ravenpost's site, WoWLocker) and `db:migrate --prod` still ask. A
+  push that isn't a plain one to origin (a force, a delete, `--tags`, a loop)
+  asks through the user's own hook, `harness/claude-hooks/ask-push.ts`. The template (`harness/templates/settings-asks.json`)
+  is this list without the two `db:` entries, `harness/asks.test.ts` runs it
+  against commands that must ask and commands that must not, and `bun
   harness/doctor.ts .` names any template ask the root lacks.
-
-  Tried against 1,708 gh and vercel commands from the family's past
-  sessions: 68 newly ask, nearly all real writes. Nothing the old list
-  asked stops asking, and no read the family relies on asks (status.ts,
-  each.ts, `gh pr list|view|checks`, `gh run list|view|watch`, `gh api`
-  GETs with `--jq`/`-H`/`--paginate`, `vercel ls|inspect|logs|env ls|env
-  pull|blob list`). Reads that now ask: a GraphQL query (`gh api graphql -f
-  query=…`, none in the family), `vercel ls --prod` (`--environment
-  production` doesn't ask), any vercel command with a flag before its
-  subcommand (`vercel --scope team ls`, `vercel --version`, as before),
-  the `ls` of alias, domains, dns, certs, tokens and integration, any
-  versioned runner (`npx vercel@latest ls`), `which vercel`, and a grep or
-  commit message naming one of these commands. None of them is a read the
-  family's docs or scripts use.
-
-  Still slips: combined short flags (`gh api -iXPOST`), a preview deploy
-  of a folder the list doesn't name (`vercel docs`), and Vercel's long tail
-  (teams, switch, storage, webhooks, flags, sandbox). Not verified: whether
-  Claude Code keeps a redirect such as `2>&1` in the text it matches. Both
-  forms are listed. The probe is an ask rule `Bash(true)` and a run of
-  `true 2>&1`.
 - The lock in git (24 October 2026): the pre-commit hook asks `board.ts
   may <repo>` of every commit a Claude session makes (its
   `CLAUDE_CODE_SESSION_ID` set): a running card of that session must name
   the repository, and no other session's running card may have come to
   hold it first. A person's commit and CI's are never asked.
-- The patterns are wide on purpose: `git -C * push *` asks for a commit
-  whose message holds " push ". `*/scripts/release.sh *` wants arguments
-  after the script, so reading it (cat, a grep with the file last) doesn't
-  ask: a first `*scripts/release.sh*` prompted for a grep. `gh release
-  list` asks only in its `-R` form. `git *--no-verify*` asks too: it would
-  skip both hooks.
-- Tried live on 20 October (the desktop app, auto mode, a session at
-  ~/code/wow-addons): a `git -C <repo> push` stopped for the user's yes
-  (the transcript's `permissionDecision`: `user_temporary`), where the
-  classifier passed everything else. Not tried: whether a session whose
-  Bash `cd`s into a repository (the desktop app then moves its working
-  directory) keeps the root's rules. The user-level copy makes it moot.
+- A pattern matches text, so a commit message or a grep naming one of these
+  commands asks too.
 
 ### C. Yonder's riddle gates (yonder) — wave 1
 
@@ -605,13 +542,11 @@ release or a store upload, each asked again in the opener; a test in the
 game or a review is still the user's to do, the child's report of it going
 to the opener, which relays it in one line (the user's screenshots come
 back to the session they are in, which sends the findings to the card's
-session); and, because a permission prompt fires in the session that runs
-the command, the opener runs every command the ask rules prompt for (push,
+session); and, because the go is given in the opener, the opener runs every command that needs a go (push,
 `release.sh`, `gh release`, `gh workflow run`, a merge, `store.ts --apply`,
 `gh repo create`, a secret or a variable set, a deploy), a child handing it
 what to run. A release commits and tags in the addon, so the opener first
-holds a card naming it (the pre-commit lock). A push in the opener asks
-twice, the question and the permission prompt. A plan's approval comes to
+holds a card naming it (the pre-commit lock). A plan's approval comes to
 the opener too (the user's answer, the same day: "Plan comes here"): leaving
 plan mode always asks the user in the session that plans and nothing routes
 it to the opener, so no child uses `--plan`. A task that needs a design

@@ -56,8 +56,8 @@ bun addon-kit/store.ts --ui            # the same in a page on this computer, th
 ```
 
 - A dry run first, always; show the user what would change and ask before
-  `--apply`, in the opener, which runs it (the ask rules prompt too, in every
-  session: a guard, not the go). A push go never covers a store upload.
+  `--apply`, in the opener, which runs it (no permission prompt stands behind the
+  question). A push go never covers a store upload.
 - Both summaries go up with `--apply` (the file's `Summary` note, which the
   TOCs' Notes repeat): Wago's with its page, CurseForge's through the General
   page's own save, every other field sent as read and the project read back.

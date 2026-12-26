@@ -31,16 +31,14 @@ the child, seeing it through, the dispatch). The family differs here.
   relays it to the child quoted, and names any other card's commits below
   the child's first. A push go never covers a deploy, a release or a store
   upload: each is asked again, in the opener.
-- **The opener runs the commands the ask rules prompt for** (`git push`,
+- **The opener runs the commands that need a go** (`git push`,
   `release.sh`, `gh release`, `gh workflow run`, a merge, `store.ts
   --apply`, `gh repo create`, a secret or a variable set, a deploy): the
-  prompt fires in the session that runs the command, and it must be the one
-  the user is in, so a child hands over what to run (repository, sha range,
+  go is asked once, in the session the user is in, so a child hands over what to run (repository, sha range,
   notes file) and stops. A release commits and tags in the addon: the
   opener first holds a card naming that repository (`board.ts add`, or
   `set --repos`, once the child's card no longer runs there), or the
-  pre-commit lock refuses it. A push in the opener asks twice, the question
-  and then the permission prompt.
+  pre-commit lock refuses it.
 - **A test in the game or a review** is still the user's to do: the child's
   card says so and its report goes to the opener, which relays it in one
   line. The user brings the findings to the session they are in, which sends

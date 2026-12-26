@@ -516,14 +516,14 @@ bun addon-kit/events.ts [n]                    # the harness's last n events, as
   `for s in ~/code/wow-addons/addon-kit/skills/*; do ln -sfn "$s" ~/.claude/skills/; done`
   (and the harness's: `for s in ~/code/wow-addons/harness/skills/*; do ln -sfn "$s" ~/.claude/skills/; done`)
 
-The root `.claude/settings.json` asks before a push, a release
-(`scripts/release.sh`, `gh release`, a run rerun), `gh workflow run`, a pull
-request's merge, a Vercel deploy (any path, any runner) or production change,
-a write through `gh api` or `vercel api`, a repository created, edited or
-deleted, a secret or a variable set, and `store.ts --apply`, in every
-permission mode, for a session opened at `~/code/wow-addons`; the same list in
-`~/.claude/settings.json` covers every other session (a repository's, a
-worktree's). What holds and what doesn't is in `docs/harness.md`. Tests:
+The root `.claude/settings.json` asks only before what cannot be undone (a
+repository, a Vercel project, deployment, variable or stored files removed,
+`--prod` by hand) and what gets past the harness (`--no-verify`,
+`core.hooksPath`, the GitHub token shown). A plain push, a merge, a release or a
+deploy through git waits for the user's yes in the conversation and trips no
+ask rule; any other push (a force, a delete, `--tags`, a loop) still asks,
+through the user's own hook (`../harness/claude-hooks/ask-push.ts`). The same list is in `~/.claude/settings.json` for every other session.
+What holds and what doesn't is in `docs/harness.md`. Tests:
 `../harness/harness.test.ts` (the hooks), `../harness/asks.test.ts` (the
 template's asks).
 
