@@ -577,8 +577,9 @@ Archived list). session.ts still writes its prompt (`--desktop`: the
 prompt alone, Sonnet's model line, nothing started), and `session.ts check <local_id>` gives close's verdict
 without the stop, the record or the opener's question (the registry maps
 the desktop id through `hostSessionId`; `list_sessions` with `linked`
-names whose child it is). The model: code a Sonnet id, prose inherits the
-opener's (a Sonnet opener opens a prose child with session.ts), plan
+names whose child it is). The model: the dispatch is Opus at medium
+effort, code a Sonnet id, always passed, prose an Opus one (from a Sonnet opener
+`set_session_model` moves it up), plan
 inherits it in plan mode and the opener moves it to Sonnet once the plan
 is approved (`set_session_model`; the family has no plan-mode children since
 21 November 2026, see "Every decision in the opener"). A CLI opener keeps `claude --bg`. The

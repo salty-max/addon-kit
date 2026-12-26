@@ -16,7 +16,9 @@ the child, seeing it through, the dispatch). The family differs here.
   Code is Sonnet outside plan mode; prose, voices, translations and design
   are Opus (from a Sonnet opener the child starts on Sonnet and
   `set_session_model` moves it up). The dispatch runs on Opus at medium
-  effort: it argues and decides with the user. Its cost to judge against is
+  effort: it argues and decides with the user. A child's model is always
+  passed, and a prose or plan child raised to `high` after its start (`child`,
+  step 4). Its cost to judge against is
   $26 over 283 turns, about 18% on top of its children.
 - **Every decision is taken in the opener** (`[session] decisions =
   "opener"`, 21 November 2026, the user: "Again I should not have to go to
