@@ -1,4 +1,4 @@
-// harness f39903849: a copy; edit it in the harness repository instead
+// harness 67f5875b2: a copy; edit it in the harness repository instead
 /**
  * The pushes in a command line, and the folder each runs in: the reader claude-hooks/ask-push.ts (the user's push ask,
  * not vendored) and outgoing.ts (what a push sends and how the gates will judge it, vendored) share, moved out of

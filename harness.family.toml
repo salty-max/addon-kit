@@ -37,7 +37,7 @@ status = "addon-kit/status-extras.ts"
 
 [session]
 rules = "CLAUDE.md"
-models = { code = "opusplan", prose = "opus" }
+models = { code = "opus", prose = "opus" }
 # Every question and every go is asked of the user in the session that opened the child,
 # never in the child (21 November 2026, the user, after approving a push inside a family
 # child: "Again I should not have to go to another session to approve something"; then,

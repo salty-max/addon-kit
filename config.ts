@@ -1,4 +1,4 @@
-// harness f39903849: a copy; edit it in the harness repository instead
+// harness 67f5875b2: a copy; edit it in the harness repository instead
 /**
  * The project's config, `harness.toml`, and the root it sits in: every tool
  * takes its paths and names from here, never from a folder it assumes.
@@ -224,7 +224,7 @@ export function parseConfig(root: string, raw: Table): Config {
     checks: { queue: flag(checks.queue, false, "[checks] queue"), queueLimit: minutes(checks.queue_limit, "[checks] queue_limit") },
     session: {
       rules: str(session.rules) ?? str(defaults.rules) ?? "CLAUDE.md",
-      models: { code: str(models.code) ?? "opusplan", prose: str(models.prose) ?? "opus" },
+      models: { code: str(models.code) ?? "opus", prose: str(models.prose) ?? "opus" },
       worktrees: flag(session.worktrees, false, "[session] worktrees"),
       decisions: word(session.decisions, ["child", "opener"], "opener", "[session] decisions"),
     },

@@ -435,22 +435,21 @@ bun addon-kit/events.ts [n]                    # the harness's last n events, as
 - **session.ts**: a new task asked in a session that has its own is
   opened by that session in one of its own (the family's one session per
   task), which writes nothing for it: `claude --bg -n <card title> --model
-  <by kind: code opusplan, prose opus>` from the family folder, without the
+  <by kind: opus for both> --effort medium` from the family folder, without the
   running session's `CLAUDECODE` and `CLAUDE_*` (the lock tells sessions
   apart by `CLAUDE_CODE_SESSION_ID`; `CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR`
   and `CLAUDE_CONFIG_DIR` kept). Its prompt: the maps, the card as its first
   write (`board.ts add`, these `--repos`), its model, the task. It prints
   the session's short id, `claude attach <id>` and `claude logs <id>`, and
-  says which of its repositories another card holds. `opusplan` runs Sonnet
-  outside plan mode: the session settles its own plan, the architect
+  says which of its repositories another card holds. The session settles its own plan, the architect
   helper looking before it locks, and nothing waits on the user. `--plan`
   is the opener's call, never the user's: plan mode for a task that needs
-  a design settled first (Opus plans, then one stop for the user's
+  a design settled first (it plans, then one stop for the user's
   approval, which leaving plan mode always asks; no card shows that wait,
   so the output says it, for the opener to tell the user). The family can't
   use it since 21 November 2026: with `decisions = "opener"` that stop would be
   in the child, so `session.ts` refuses `--plan` there (exit 2, nothing started)
-  and a plan-first task is a `--kind prose` child that sends its plan to the
+  and a plan-first task is a child that sends its plan to the
   opener (`docs/harness.md`). `--dry-run` prints the
   command and the prompt and starts nothing. The prompt gives the child
   its opener's address (the socket in Claude Code's session registry,

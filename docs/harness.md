@@ -45,24 +45,16 @@ its own.
   Not verified: that the desktop app's background sessions read the key, and
   that a session no longer calls EnterWorktree on the prompt's say-so; the
   first background session after this settles both.
-- **Models by kind.** `opusplan` for code and mechanical work (this build
-  included), full Opus for prose, voices, translations and design. Helpers
-  unchanged: reviewer Opus, data-scout and prose-reader Sonnet.
-- **The default model and effort** (25 October 2026, after the first
-  numbers: every main session of 20 to 25 October ran Opus, none Sonnet, and
-  about 80% of the spend was the context re-read each turn). The family
-  folder's `.claude/settings.json` sets `model: opusplan` and
-  `modelSettings` (Opus 5.5 `high`, Sonnet 5.5 `medium`): a project's
-  `model` outranks the user's global `opus` (checked with a `claude -p`
-  run in the folder: Sonnet answered), `--model` and `/model` outrank it in
-  turn, so a prose session starts `claude --model opus` (session.ts does it
-  for `--kind prose`) or `/model opus` first. A session in a worktree of an
-  addon finds the addon's root, not the family folder's settings: it is
-  opened by session.ts or inherits the model of the session that entered it.
-  Effort by phase: medium for the work (Sonnet), high for the planning and
-  prose (Opus) and for verification: the reviewer and the architect high,
-  the prose-reader and data-scout medium (agents' `effort:`). Not set per
-  opusplan phase: the docs give none, a model's setting holds for it.
+- **Models.** Every session and every helper runs on Opus at medium effort:
+  one rule, nothing to move on the way, and medium is the level Anthropic
+  recommends to start from on Opus 5.6. The family folder's
+  `.claude/settings.json` sets both (a project's `model` outranks the user's
+  global one, `--model` and `/model` outrank it in turn), the helpers'
+  frontmatter says the same, and `[session] models` is what session.ts
+  passes. A session in a worktree of an addon finds the addon's root, not the
+  family folder's settings: it is opened by session.ts or inherits the model
+  of the session that entered it. Code children go back to Sonnet if the
+  usage limits bite.
 - **The turn budget of the helpers.** The reviewer hit its 40-turn limit
   three times on 25 October and the run was cut off with a partial report.
   It has 60 now, and a Budget section: many calls in one turn, about 20
@@ -456,13 +448,10 @@ folder and prints the new session's id and how to attach. What it holds:
   its session id), else its newest open card's title (running, or
   waiting on the user): never a card it finished (the first real use named the kit audit's session after a done
   card it had carried, the store pages).
-- **The model by kind**: code `opusplan`, prose `opus`. `opusplan` is in
-  the CLI's own list of aliases (its `--help` names three examples only):
-  Opus in plan mode, Sonnet otherwise (the CLI: "Opus in plan mode, else
-  Sonnet"). A background session that never plans runs Sonnet throughout:
-  its prompt has it settle its own plan, the architect helper (Opus)
-  looking before it locks, without stopping for the user. `--plan` starts
-  it in plan mode (`--permission-mode plan`): Opus plans, then one stop
+- **The model by kind**: `[session] models`, Opus for both. A code session
+  settles its own plan, the architect helper looking before it locks, without
+  stopping for the user. `--plan` starts
+  it in plan mode (`--permission-mode plan`): it plans, then one stop
   for the user's approval (the CLI's exit from plan mode always asks).
   It writes nothing meanwhile, its card included, so no card shows the
   wait: session.ts's output says it, for the opener to tell the user. It
@@ -471,7 +460,7 @@ folder and prints the new session's id and how to attach. What it holds:
   have to intervene"): for a task that needs a design settled first, left
   off for work already specified. (Refused in the family since 21 November
   2026: with `decisions = "opener"` the stop would be in the child, so
-  `session.ts --plan` exits 2 and a plan-first task is a `--kind prose` child
+  `session.ts --plan` exits 2 and a plan-first task is a child
   that sends its plan to the opener, see "Every decision in the opener".)
 - **Notes** on stderr: a repository another session's running card holds
   (the new session will block on it), a name that is no family folder yet.
@@ -550,13 +539,10 @@ holds a card naming it (the pre-commit lock). A plan's approval comes to
 the opener too (the user's answer, the same day: "Plan comes here"): leaving
 plan mode always asks the user in the session that plans and nothing routes
 it to the opener, so no child uses `--plan`. A task that needs a design
-settled first gets an Opus child (`--kind prose`, no `--plan`) that takes its
-card, writes its plan, sets the card `waiting-review` (so the board shows the
-wait, which `--plan` never did), sends the plan to the opener and stops; the
-opener asks the user and, on an approval of a code task, moves the child to
-Sonnet (`set_session_model`) first and only then relays the answer quoted (the
-relay wakes the child, which builds on the model it is on; a CLI child can't be
-moved, so the build is a new `--kind code` child on the approved plan). A user working in a family session directly makes
+settled first gets a child (no `--plan`) that takes its card, writes its plan,
+sets the card `waiting-review` (so the board shows the wait, which `--plan`
+never did), sends the plan to the opener and stops; the opener asks the user
+and relays the answer quoted, and the child builds. A user working in a family session directly makes
 that session the opener of the children it opens. Edited by hand for it:
 the family CLAUDE.md (the block re-rendered by `init.ts --section-only`, then
 the family's own paragraph), `wow-child`, `wow-releasing`, `wow-game-test`,
@@ -574,15 +560,11 @@ session tool (`start_session`, fresh, in the family folder): the child is
 in the sidebar under its opener, its turns reach the opener as the app's
 notes on top of its own reports, and archiving closes it (undone from the
 Archived list). session.ts still writes its prompt (`--desktop`: the
-prompt alone, Sonnet's model line, nothing started), and `session.ts check <local_id>` gives close's verdict
+prompt alone, its model line, nothing started), and `session.ts check <local_id>` gives close's verdict
 without the stop, the record or the opener's question (the registry maps
 the desktop id through `hostSessionId`; `list_sessions` with `linked`
-names whose child it is). The model: the dispatch is Opus at medium
-effort, code a Sonnet id, always passed, prose an Opus one (from a Sonnet opener
-`set_session_model` moves it up), plan
-inherits it in plan mode and the opener moves it to Sonnet once the plan
-is approved (`set_session_model`; the family has no plan-mode children since
-21 November 2026, see "Every decision in the opener"). A CLI opener keeps `claude --bg`. The
+names whose child it is). The model and the effort are always passed:
+Opus, medium. A CLI opener keeps `claude --bg`. The
 `child` skill carries both (moved on 1 November 2026 to `harness/skills/child`, generic: it reads the tools folder from `config.ts show`, so warcraft-puzzles uses it too; the family's part is `wow-child`).
 
 **The panel**: a session opened this way is in Claude Code's registry like
@@ -647,7 +629,7 @@ runs here unless a run asks with `--queue` or `--limit`. Design and limits in
 
 ## Working rules for the build sessions
 
-- Model: `opusplan`.
+- Model: Opus, medium effort.
 - Read the repository's CLAUDE.md first, and the family's
   (`~/code/wow-addons/CLAUDE.md`).
 - Commit locally with Conventional Commits, lowercase, no AI trailers.
