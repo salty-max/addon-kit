@@ -14,10 +14,10 @@ the child, seeing it through, the dispatch). The family differs here.
   repository (`board.ts held <repo>`).
 - **Models by kind**: `session.models` is `code = opusplan`, `prose = opus`.
   Code is Sonnet outside plan mode; prose, voices, translations and design
-  are Opus (the child starts on Sonnet from a Sonnet opener and
-  `set_session_model` moves it up). A Sonnet dispatch is the rule: on Opus it
-  cost $26 over 283 turns on 26 October 2026, about 18% on top of its
-  children.
+  are Opus (from a Sonnet opener the child starts on Sonnet and
+  `set_session_model` moves it up). The dispatch runs on Opus at medium
+  effort: it argues and decides with the user. Its cost to judge against is
+  $26 over 283 turns, about 18% on top of its children.
 - **Every decision is taken in the opener** (`[session] decisions =
   "opener"`, 21 November 2026, the user: "Again I should not have to go to
   another session to approve something"; from 29 October 2026 until then a
@@ -48,9 +48,9 @@ the child, seeing it through, the dispatch). The family differs here.
   21 November 2026). Never `--plan`: leaving plan mode always asks the user
   in the session that plans, and nothing routes it to the opener. A task that
   needs a design settled first (the opener's call, never a question for the
-  user) is opened as an Opus child, `--kind prose` without `--plan` (a
-  desktop child starts on Sonnet, so `set_session_model` moves it to Opus
-  before it plans). Its brief says: take your card first (the board's usual
+  user) is opened as an Opus child, `--kind prose` without `--plan` (from a
+  Sonnet opener a desktop child starts on Sonnet, so `set_session_model`
+  moves it to Opus before it plans). Its brief says: take your card first (the board's usual
   first write), write the plan, set the card `waiting-review`, send the plan
   to the opener by SendMessage and stop, and build only after the opener
   relays the user's answer quoted, setting the card running again first
