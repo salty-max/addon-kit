@@ -29,8 +29,8 @@ the child, seeing it through, the dispatch). The family differs here.
   (their answer, in the opener, is the go: no quote to check), the child's
   options word for word, never paraphrased, then acts on the answer or
   relays it to the child quoted, and names any other card's commits below
-  the child's first. A push go never covers a deploy, a release or a store
-  upload: each is asked again, in the opener.
+  the child's first. A go covers everything its question named and nothing else: a push go
+  never covers a deploy, a release or a store upload the question left out.
 - **The opener runs the commands that need a go** (`git push`,
   `release.sh`, `gh release`, `gh workflow run`, a merge, `store.ts
   --apply`, `gh repo create`, a secret or a variable set, a deploy): the

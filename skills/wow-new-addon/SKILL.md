@@ -79,15 +79,15 @@ From `~/code/wow-addons/<repo>`, after `git init`:
 
 ## GitHub and the stores
 
-Each go below is asked in the opener (the session the user is in, with the
+The gos below are asked in the opener, in one question when they come together (the session the user is in, with the
 question tool: `decisions = "opener"`, 21 November 2026), which runs the
 command: a child building the addon hands over what to run and stops.
 
 - The GitHub repository only on the user's go: `gh repo create
   salty-max/<repo> --public --source <repo>` (no push by it), then the push
-  of main on its own go (`wow-releasing`). Its description and topics come
+  of main (`wow-releasing`), named in the same question. Its description and topics come
   with the store page.
-- The secrets the workflows read, each on the user's go, once the new
+- The secrets the workflows read, each one named in the go, once the new
   repository's workflows are committed (`secret.ts` sets a secret on every
   repository whose workflows read it): the store tokens from the
   clipboard, `bun addon-kit/secret.ts CURSEFORGE_TOKEN` and

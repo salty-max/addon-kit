@@ -1,4 +1,4 @@
-// harness 7a79026ff: a copy; edit it in the harness repository instead
+// harness e6c33a483: a copy; edit it in the harness repository instead
 /**
  * One command in every repository of the project, one after the other: a
  * line for each that passed, the end of the output of each that failed, and

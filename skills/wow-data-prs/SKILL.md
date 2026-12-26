@@ -147,12 +147,13 @@ Remove the worktree afterwards
   workflow run pins.yml -R salty-max/wow-data` today.
 
 The merge, on the user's go only (the question tool in the opener,
-recommended answer first; the opener runs it): `gh pr merge <n> -R
+recommended answer first; the opener runs it; the same question names the
+game-data runs below when they should follow at once): `gh pr merge <n> -R
 salty-max/wow-data --rebase --delete-branch`.
 Then the carry-through the family rule asks: Databases runs on the push
 (check with `gh run list -R salty-max/wow-data --workflow db.yml --limit
-1`), then each addon's Game data, either with the user's go for `gh
-workflow run game-data.yml -R salty-max/<addon>` or the next morning,
+1`), then each addon's Game data, either `gh
+workflow run game-data.yml -R salty-max/<addon>` when the go named it, or the next morning,
 watched in section 4.
 
 ## 3. Players: players' facts
@@ -306,8 +307,8 @@ Nothing is lost, and the next day with facts opens another.
 "far"): it leaves the branch before any merge. The build skips only a sighting out of bounds. A malformed
 level breaks it, and a bad loot value or text goes in as is. The fix is a
 commit on the `players` branch dropping the line (the facts exist nowhere
-else, so never a reset of the branch). That commit is a push, so it needs
-its own go.
+else, so never a reset of the branch). That commit is a push: ask for it
+and the merge in one question.
 
 **The report to the user**, one message: the counts, every flag, every
 "differs", every "new", a word on the "fills", then a recommendation and
@@ -315,8 +316,8 @@ the question (merge, or close if empty), recommended answer first. The
 merge on the go: `gh pr merge <n> -R salty-max/wow-data --squash
 --delete-branch` (#12 was squashed). Then check that Databases runs on the
 push (`gh run list -R salty-max/wow-data --workflow db.yml --limit 1`),
-and carry it through like Pins: each addon's Game data, dispatched with
-the user's go or watched the next morning.
+and carry it through like Pins: each addon's Game data, dispatched when
+the go named it, or watched the next morning.
 
 ## 4. Game data: the addons' runs
 

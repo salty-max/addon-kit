@@ -5,13 +5,13 @@ description: Release an addon (or Ravenpost, or WoWLocker) or push its main: pre
 
 # Releasing and pushing
 
-Every push of code, release and deploy waits for the user's go, asked each
-time (documentation and store-page text may be pushed without asking). The
+Every push of code, release and deploy waits for the user's go, asked once
+for everything its question names (documentation and store-page text may be pushed without asking). The
 go is asked in the opener, the session the user is in, with the question
 tool, and the opener runs the command (`decisions = "opener"`, 21 November
 2026): a child asks the user nothing, it hands over what to run and stops. No
 ask rule stands behind a plain push, a merge or a release, so the question is
-the guard: it comes first, every time. (`--prod` by hand and any other push, a
+the guard: it comes first. (`--prod` by hand and any other push, a
 loop included, still prompt.) The pre-push hook checks the stamp, not
 the user's go. A release commits and tags in the addon, so an opener with
 no card of its own takes one first (`board.ts add <repo> … --repos <repo>`,
@@ -160,10 +160,10 @@ repositories when the ask names them all.
    done (`board.ts set <id> --status done`). A child's card: SendMessage
    the child to set its card done, then close it once it has (the `child`
    skill). A child never pushes and never asks for a go:
-   it reports the push as ready (repository, sha range, push only) and
-   stops. The opener asks the user itself, with the question tool (their
+   it reports the push as ready (repository, sha range, and what should
+   follow it) and stops. The opener asks the user itself, with the question tool (their
    answer there is the go: no quote to check), then pushes the child's
    commits and tells the child what was decided. No go from the user, in
-   the opener, no push. A push go never covers a deploy, a release or a
-   store upload: each is asked again, in the opener (the family
-   CLAUDE.md).
+   the opener, no push. A go covers everything its question named and
+   nothing else: a push go never covers a deploy, a release or a store
+   upload the question left out (the family CLAUDE.md).

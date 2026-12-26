@@ -1,4 +1,4 @@
-// harness 7a79026ff: a copy; edit it in the harness repository instead
+// harness e6c33a483: a copy; edit it in the harness repository instead
 /**
  * The check queue: one `check` at a time on this machine, the others wait
  * their turn. Several sessions (a worktree each, or the family's shared

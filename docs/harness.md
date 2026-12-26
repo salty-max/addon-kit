@@ -538,7 +538,7 @@ template's opener branch, session.ts's child prompt is `reportToOpener`
 (the child asks the user nothing, sends each question with the options and
 its recommendation to its opener, and stops), and the generic `child` skill
 reads the key. What the family adds: a push go never covers a deploy, a
-release or a store upload, each asked again in the opener; a test in the
+release or a store upload the question left out; a test in the
 game or a review is still the user's to do, the child's report of it going
 to the opener, which relays it in one line (the user's screenshots come
 back to the session they are in, which sends the findings to the card's
